@@ -1,0 +1,11 @@
+version: "3.8"
+services:
+  web:
+    build: ./php-apache
+    ports:
+      - "8080:80"
+    volumes:
+      - ./php-apache/www:/var/www/html:rw
+    environment:
+      - OPENRASP_MODE=monitor   # monitor | block  -> empieza en monitor para pruebas
+    restart: unless-stopped
